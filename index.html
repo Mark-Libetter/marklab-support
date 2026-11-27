@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MarkLab AI — 在线客服与选品分流中心</title>
+  <meta name="description" content="MarkLab AI（MILO SHOP 授权代理）在线客服问答、选品分流指南与高性价比尝鲜专区入口。" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --bg-soft: #F3EFE6;
+      --card: #FFFFFF;
+      --card-border: #E8E1D3;
+      --text: #18181B;
+      --muted: #6B665D;
+      --gold-1: #F2BE39;
+      --gold-2: #C78E1C;
+      --gold-text: #9E6B0C;
+      --gold-tint: rgba(212, 158, 38, 0.12);
+      --ok-bg: #ECFDF3;
+      --ok-text: #067647;
+      --warn-bg: #FEF6E7;
+      --warn-text: #9A5B13;
+      --sold-bg: #F4F3F0;
+      --sold-text: #7A756B;
+      --shadow: 0 8px 28px rgba(24, 24, 27, 0.06);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0E1015;
+      --bg-soft: #161922;
+      --card: #151821;
+      --card-border: #262A36;
+      --text: #F5F2EB;
+      --muted: #9B968B;
+      --gold-1: #F0C45A;
+      --gold-2: #B98521;
+      --gold-text: #E9BE5B;
+      --gold-tint: rgba(233, 190, 91, 0.14);
+      --ok-bg: rgba(16, 185, 129, 0.14);
+      --ok-text: #6EE7B7;
+      --warn-bg: rgba(245, 158, 11, 0.15);
+      --warn-text: #FCD34D;
+      --sold-bg: #222633;
+      --sold-text: #8A8F9E;
+      --shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(900px 420px at 85% -60px, rgba(242, 190, 57, 0.14), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      border-bottom: 1px solid var(--card-border);
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.2px;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+    }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold-text);
+      background: var(--gold-tint);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 2px;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--gold-2); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+      color: #1A1405;
+      border: none;
+      box-shadow: 0 4px 14px rgba(199, 142, 28, 0.28);
+    }
+    .btn-gold:hover { box-shadow: 0 6px 18px rgba(199, 142, 28, 0.38); }
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 999px;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 18px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--gold-text);
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.25;
+    }
+    .hero-desc {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 620px;
+    }
+    .hero-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Section Card */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .panel-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Assistant Chat Box */
+    .chat-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    .quick-chips {
+      padding: 14px 20px 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      font-size: 12.5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip:hover {
+      border-color: var(--gold-2);
+      background: var(--gold-tint);
+      color: var(--gold-text);
+    }
+
+    .chat-log {
+      padding: 14px 20px;
+      max-height: 360px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .msg {
+      max-width: 88%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .msg-bot {
+      align-self: flex-start;
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      border-top-left-radius: 4px;
+    }
+    .msg-user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+      color: #1A1405;
+      font-weight: 500;
+      border-top-right-radius: 4px;
+    }
+    .msg a {
+      color: var(--gold-text);
+      text-decoration: underline;
+      font-weight: 600;
+    }
+    .msg code {
+      background: color-mix(in srgb, var(--text) 8%, transparent);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12.5px;
+    }
+
+    .chat-input-bar {
+      padding: 12px 16px;
+      border-top: 1px solid var(--card-border);
+      background: color-mix(in srgb, var(--bg-soft) 55%, var(--card));
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .chat-input {
+      flex: 1;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 14px;
+      outline: none;
+    }
+    .chat-input:focus { border-color: var(--gold-2); }
+
+    /* Human Support Bar */
+    .human-bar {
+      padding: 14px 20px;
+      border-top: 1px solid var(--card-border);
+      background: var(--gold-tint);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .human-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Curated Catalog Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: var(--bg-soft);
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+      color: #1A1405;
+      border-color: transparent;
+      box-shadow: 0 3px 12px rgba(199, 142, 28, 0.25);
+    }
+
+    .zone-banner {
+      margin: 16px 20px 4px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .zone-banner.main {
+      background: var(--bg-soft);
+      border: 1px solid var(--card-border);
+      color: var(--muted);
+    }
+    .zone-banner.tasting {
+      background: var(--warn-bg);
+      border: 1px solid color-mix(in srgb, var(--warn-text) 24%, transparent);
+      color: var(--warn-text);
+    }
+
+    .grid {
+      padding: 16px 20px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .item-card {
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 15px;
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .item-card:hover { border-color: var(--gold-2); transform: translateY(-2px); }
+    .item-card.sold-out { opacity: 0.72; }
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .item-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      line-height: 1.35;
+    }
+    .item-price {
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--gold-text);
+      white-space: nowrap;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--muted);
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-sold { background: var(--sold-bg); color: var(--sold-text); }
+    .item-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .item-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .item-actions .btn {
+      flex: 1;
+      padding: 7px 10px;
+      font-size: 12.5px;
+    }
+
+    /* Collapsible FAQ List */
+    .faq-list {
+      padding: 8px 20px 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 10px;
+    }
+    details.faq-item {
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      background: var(--bg-soft);
+    }
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13.5px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    details.faq-item summary::after { content: "+"; font-weight: 700; color: var(--gold-text); }
+    details.faq-item[open] summary::after { content: "−"; }
+    .faq-body {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--card-border);
+      font-size: 13px;
+      color: var(--muted);
+      white-space: pre-wrap;
+    }
+
+    /* Human Contact Modal */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.48);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 80;
+    }
+    .modal-mask.show { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+    .modal h3 { font-size: 17px; margin-bottom: 8px; }
+    .modal p { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; }
+    .template-box {
+      width: 100%;
+      min-height: 92px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: var(--bg-soft);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+      resize: vertical;
+      margin-bottom: 12px;
+    }
+    .modal-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #18181B;
+      color: #FAF8F4;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 8px;
+    }
+    @media (max-width: 600px) {
+      .brand-sub { display: none; }
+      .msg { max-width: 94%; }
+      .panel-head, .quick-chips, .chat-log, .grid, .human-bar, .faq-list { padding-left: 14px; padding-right: 14px; }
+      .zone-banner { margin-left: 14px; margin-right: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" id="brandLink" href="https://marklab.malong.site/">
+        <img src="./logo.png" alt="MarkLab AI" />
+        <span>MarkLab AI</span>
+        <span class="brand-sub">MILO SHOP 授权代理</span>
+      </a>
+      <div class="top-actions">
+        <a class="btn" href="https://marklab.malong.site/order" target="_blank" rel="noopener">查询订单</a>
+        <a class="btn btn-gold" href="https://marklab.malong.site/" target="_blank" rel="noopener">返回店铺</a>
+        <button class="btn icon-btn" id="themeToggle" title="切换深浅色" aria-label="切换深浅色">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">SUPPORT &amp; CURATED ENTRY</div>
+        <h1>在线客服与选品分流中心</h1>
+        <p class="hero-desc">
+          自动发卡查单、卡密兑换教程、质保口径与选品区分一眼看懂；常见问题即时秒答，复杂售后一键转人工。
+        </p>
+      </div>
+      <div class="hero-links">
+        <a class="btn" href="#catalog">选品直达</a>
+        <a class="btn" href="#deals" id="jumpDealsBtn">尝鲜专区（不保号）</a>
+        <a class="btn" href="#faq-all">全部 FAQ</a>
+      </div>
+    </section>
+
+    <!-- Section 1: Smart Support Assistant (Plan A ready + Plan B hook) -->
+    <section class="panel" id="assistant">
+      <div class="panel-head">
+        <div class="panel-title">
+          <span>💬 MarkLab 智能问答助手</span>
+          <span class="status-pill" id="aiModeBadge"><span class="status-dot"></span>即时响应 · 常见问答</span>
+        </div>
+        <button class="btn" id="openHumanTopBtn">联系人工客服</button>
+      </div>
+
+      <div class="chat-wrap">
+        <div class="quick-chips" id="quickChips"></div>
+        <div class="chat-log" id="chatLog" aria-live="polite"></div>
+
+        <form class="chat-input-bar" id="chatForm">
+          <input
+            class="chat-input"
+            id="chatInput"
+            type="text"
+            autocomplete="off"
+            placeholder="输入你的问题，例如：卡密怎么用 / 游客怎么查单 / 18个月保号吗…"
+          />
+          <button class="btn btn-gold" type="submit" id="sendBtn">发送</button>
+        </form>
+
+        <div class="human-bar">
+          <div>
+            <strong>没找到答案 / 需订单核查或大额报备？</strong>
+            <span id="humanHintText" style="color: var(--muted);">准备好「订单号 + 截图」，点击右侧联系人工。</span>
+          </div>
+          <div class="human-actions">
+            <button class="btn" type="button" id="copyEmailBtn">复制客服邮箱</button>
+            <button class="btn btn-gold" type="button" id="openHumanBtn">转人工客服</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Curated Catalog Entry (Main vs Tasting / No-Warranty) -->
+    <section class="panel" id="catalog">
+      <div class="panel-head">
+        <div class="panel-title"><span>🗂 选品分流入口</span></div>
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" id="tabMain" role="tab" aria-selected="true">主力直充推荐</button>
+          <button class="tab-btn" id="tabTasting" role="tab" aria-selected="false">尝鲜/高性价比专区（不保号）</button>
+        </div>
+      </div>
+
+      <div id="zoneBanner" class="zone-banner main"></div>
+      <div id="catalogGrid" class="grid"></div>
+    </section>
+
+    <!-- Section 3: Full FAQ Accordion -->
+    <section class="panel" id="faq-all">
+      <div class="panel-head">
+        <div class="panel-title"><span>📚 常见问题速查手册</span></div>
+        <span style="font-size:12.5px; color: var(--muted);">点击问题展开详情</span>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </section>
+
+    <footer>
+      <p>MarkLab AI · MILO SHOP 授权代理店 · 所有商品质保与交付规则均以店铺商品详情页实时说明为准</p>
+      <p style="margin-top:4px;">客服邮箱：<span id="footerEmail"></span></p>
+    </footer>
+  </main>
+
+  <!-- Human Support Drawer / Fallback Modal (when Tawk.to is not yet linked) -->
+  <div class="modal-mask" id="humanModal" role="dialog" aria-modal="true" aria-labelledby="humanModalTitle">
+    <div class="modal">
+      <h3 id="humanModalTitle">联系 MarkLab 人工客服</h3>
+      <p id="humanModalDesc">
+        发送邮件至 <strong id="modalEmail"></strong>（建议复制下方模板，附上订单号与报错截图，处理最快）：
+      </p>
+      <textarea class="template-box" id="issueTemplate">【MarkLab 售后/咨询】
+订单号：
+下单邮箱：
+商品名称：
+问题描述（可附截图）：</textarea>
+      <div class="modal-btns">
+        <button class="btn" type="button" id="closeModalBtn">关闭</button>
+        <button class="btn" type="button" id="copyTplBtn">复制模板</button>
+        <a class="btn btn-gold" id="mailtoBtn" href="#">直接发邮件</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.MARKLAB_CONFIG;
+      const STORE_BASE = cfg.store.homeUrl.replace(/\/$/, "");
+      const EMAIL = cfg.store.supportEmail;
+
+      const chatLog = document.getElementById("chatLog");
+      const chatInput = document.getElementById("chatInput");
+      const chatForm = document.getElementById("chatForm");
+      const quickChipsEl = document.getElementById("quickChips");
+      const catalogGrid = document.getElementById("catalogGrid");
+      const zoneBanner = document.getElementById("zoneBanner");
+      const tabMain = document.getElementById("tabMain");
+      const tabTasting = document.getElementById("tabTasting");
+      const faqList = document.getElementById("faqList");
+      const toastEl = document.getElementById("toast");
+      const humanModal = document.getElementById("humanModal");
+
+      document.getElementById("footerEmail").textContent = EMAIL;
+      document.getElementById("modalEmail").textContent = EMAIL;
+      document.getElementById("mailtoBtn").href =
+        "mailto:" + encodeURIComponent(EMAIL) + "?subject=" + encodeURIComponent("MarkLab AI 订单咨询/售后");
+
+      // Theme toggle
+      const savedTheme = localStorage.getItem("marklab_support_theme");
+      if (savedTheme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        if (next === "dark") document.documentElement.setAttribute("data-theme", "dark");
+        else document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("marklab_support_theme", next);
+      });
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      async function copyText(text, label) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(label || "已复制");
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(label || "已复制");
+        }
+      }
+
+      // Safe minimal markdown renderer (bold, inline code, links)
+      function renderInline(text) {
+        const esc = String(text)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+        return esc
+          .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+          .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+          .replace(/`([^`]+)`/g, "<code>$1</code>");
+      }
+
+      const history = [];
+      function appendMsg(role, text) {
+        const div = document.createElement("div");
+        div.className = "msg " + (role === "user" ? "msg-user" : "msg-bot");
+        div.innerHTML = renderInline(text);
+        chatLog.appendChild(div);
+        chatLog.scrollTop = chatLog.scrollHeight;
+        return div;
+      }
+
+      // Plan A local weighted keyword/intent matcher
+      function matchLocalFaq(query) {
+        const q = String(query || "").toLowerCase().trim();
+        if (!q) return null;
+        let best = null;
+        let bestScore = 0;
+        for (const item of cfg.faq) {
+          let score = 0;
+          if (item.question.toLowerCase().includes(q) || q.includes(item.question.toLowerCase().slice(0, 6))) {
+            score += 6;
+          }
+          for (const kw of item.keywords) {
+            if (q.includes(kw.toLowerCase())) {
+              score += kw.length >= 3 ? 3 : 2;
+            }
+          }
+          if (score > bestScore) {
+            bestScore = score;
+            best = item;
+          }
+        }
+        return bestScore >= 2 ? best : null;
+      }
+
+      // Unified Assistant Router (Plan B AI when enabled -> graceful fallback to Plan A local FAQ)
+      async function askAssistant(query) {
+        if (cfg.ai && cfg.ai.enabled && cfg.ai.endpoint) {
+          try {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), cfg.ai.timeoutMs || 12000);
+            const res = await fetch(cfg.ai.endpoint, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              signal: ctrl.signal,
+              body: JSON.stringify({
+                message: query,
+                history: history.slice(-6)
+              })
+            });
+            clearTimeout(timer);
+            if (res.ok) {
+              const data = await res.json();
+              if (data && data.ok && data.reply) return data.reply;
+            }
+          } catch (_) {
+            // Fall through smoothly to Plan A local matcher
+          }
+        }
+
+        const hit = matchLocalFaq(query);
+        if (hit) {
+          return "**" + hit.question + "**\n" + hit.answer;
+        }
+        return [
+          "这个问题暂时没匹配到固定条款，你可以：",
+          "1. 点上方快捷问题标签，或换个关键词试试（如：`卡密` / `查单` / `支付宝` / `Session` / `不保号` / `半价` / `Pro`）；",
+          "2. 直接点击下方 **「转人工客服」**，附上你的订单号与问题截图，人工帮你一对一核查。"
+        ].join("\n");
+      }
+
+      if (cfg.ai && cfg.ai.enabled) {
+        document.getElementById("aiModeBadge").innerHTML = '<span class="status-dot"></span>AI 实时在线';
+      }
+
+      async function handleSend(text) {
+        const q = String(text || "").trim();
+        if (!q) return;
+        appendMsg("user", q);
+        history.push({ role: "user", content: q });
+        chatInput.value = "";
+        const loadingEl = appendMsg("bot", "正在为你查找…");
+        const reply = await askAssistant(q);
+        loadingEl.innerHTML = renderInline(reply);
+        chatLog.scrollTop = chatLog.scrollHeight;
+        history.push({ role: "assistant", content: reply });
+      }
+
+      // Render Quick Chips
+      cfg.quickChips.forEach((label) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip";
+        btn.textContent = label;
+        btn.addEventListener("click", () => handleSend(label));
+        quickChipsEl.appendChild(btn);
+      });
+
+      chatForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        handleSend(chatInput.value);
+      });
+
+      // Greeting
+      appendMsg(
+        "bot",
+        "你好，欢迎来到 **MarkLab AI**！点上方常见问题可秒获解答，也可以直接输入关键词提问；需要查单或售后可随时点击下方「转人工客服」。"
+      );
+
+      // Render Catalog Tabs
+      let activeTab = "main";
+      function renderCatalog(tab) {
+        activeTab = tab;
+        const isMain = tab === "main";
+        tabMain.classList.toggle("active", isMain);
+        tabMain.setAttribute("aria-selected", String(isMain));
+        tabTasting.classList.toggle("active", !isMain);
+        tabTasting.setAttribute("aria-selected", String(!isMain));
+
+        zoneBanner.className = "zone-banner " + (isMain ? "main" : "tasting");
+        zoneBanner.innerHTML = isMain
+          ? "<span>✨</span><div><strong>主力直充推荐</strong>：自动发卡充入本人账号，主打稳定省心（保订阅不保封号），适合日常高频主力使用。</div>"
+          : "<span>💡</span><div><strong>尝鲜 / 高性价比专区（不保号）</strong>：主打低价体验或长周期尝鲜，此类商品<strong>不保封号</strong>，具体交付与使用说明请以商品详情页为准，按需自选。</div>";
+
+        const items = isMain ? cfg.catalog.main : cfg.catalog.tasting;
+        catalogGrid.innerHTML = "";
+        items.forEach((it) => {
+          const isSold = it.stock === "out_of_stock";
+          const isLow = it.stock === "low_stock";
+          const stockBadge = isSold
+            ? '<span class="badge badge-sold">补货中</span>'
+            : isLow
+            ? '<span class="badge badge-warn">余量较少</span>'
+            : '<span class="badge badge-ok">有货</span>';
+          const priceLabel = it.priceText || ("¥" + it.price);
+
+          const card = document.createElement("article");
+          card.className = "item-card" + (isSold ? " sold-out" : "");
+          card.innerHTML = `
+            <div>
+              <div class="item-top">
+                <div class="item-title">${it.title}</div>
+                <div class="item-price">${priceLabel}</div>
+              </div>
+              <div class="badges" style="margin-top:8px;">
+                ${stockBadge}
+                <span class="badge">${it.delivery}</span>
+                <span class="badge ${isMain ? "" : "badge-warn"}">${it.tag}</span>
+              </div>
+              <p class="item-note" style="margin-top:8px;">${it.note}</p>
+            </div>
+            <div class="item-actions">
+              <a class="btn ${isSold ? "" : "btn-gold"}" href="${STORE_BASE}/products/${it.slug}" target="_blank" rel="noopener">
+                ${isSold ? "查看详情" : "前往选购 →"}
+              </a>
+              ${it.altSlug ? `<a class="btn" href="${STORE_BASE}/products/${it.altSlug}" target="_blank" rel="noopener">${it.altLabel || "其他档位"}</a>` : ""}
+            </div>
+          `;
+          catalogGrid.appendChild(card);
+        });
+      }
+
+      tabMain.addEventListener("click", () => renderCatalog("main"));
+      tabTasting.addEventListener("click", () => renderCatalog("tasting"));
+      document.getElementById("jumpDealsBtn").addEventListener("click", () => renderCatalog("tasting"));
+
+      // Deep-link support: #deals or #tasting switches directly to Tasting tab
+      function applyHash() {
+        const h = (location.hash || "").toLowerCase();
+        if (h === "#deals" || h === "#tasting") {
+          renderCatalog("tasting");
+          document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+        } else {
+          renderCatalog("main");
+        }
+      }
+      window.addEventListener("hashchange", applyHash);
+      applyHash();
+
+      // Render Full FAQ Accordion
+      cfg.faq.forEach((f) => {
+        const d = document.createElement("details");
+        d.className = "faq-item";
+        d.innerHTML = `<summary>${f.question}</summary><div class="faq-body">${renderInline(f.answer)}</div>`;
+        faqList.appendChild(d);
+      });
+
+      // Tawk.to Live Chat Dynamic Loader (auto-activates when propertyId & widgetId are configured)
+      let tawkReady = false;
+      if (cfg.tawk && cfg.tawk.enabled && cfg.tawk.propertyId && cfg.tawk.widgetId) {
+        window.Tawk_API = window.Tawk_API || {};
+        window.Tawk_LoadStart = new Date();
+        window.Tawk_API.onLoad = function () { tawkReady = true; };
+        const s = document.createElement("script");
+        s.async = true;
+        s.src = "https://embed.tawk.to/" + cfg.tawk.propertyId + "/" + cfg.tawk.widgetId;
+        s.charset = "UTF-8";
+        s.setAttribute("crossorigin", "*");
+        document.head.appendChild(s);
+      }
+
+      function openHumanSupport() {
+        if (tawkReady && window.Tawk_API && typeof window.Tawk_API.maximize === "function") {
+          window.Tawk_API.maximize();
+          return;
+        }
+        humanModal.classList.add("show");
+      }
+
+      document.getElementById("openHumanBtn").addEventListener("click", openHumanSupport);
+      document.getElementById("openHumanTopBtn").addEventListener("click", openHumanSupport);
+      document.getElementById("copyEmailBtn").addEventListener("click", () => copyText(EMAIL, "已复制客服邮箱：" + EMAIL));
+      document.getElementById("copyTplBtn").addEventListener("click", () => {
+        copyText(document.getElementById("issueTemplate").value, "已复制售后模板");
+      });
+      document.getElementById("closeModalBtn").addEventListener("click", () => humanModal.classList.remove("show"));
+      humanModal.addEventListener("click", (e) => {
+        if (e.target === humanModal) humanModal.classList.remove("show");
+      });
+    })();
+  </script>
+</body>
+</html>
