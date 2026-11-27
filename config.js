@@ -41,7 +41,7 @@ window.MARKLAB_CONFIG = {
     main: [
       {
         title: "ChatGPT Plus 一个月",
-        price: 126,
+        price: 129,
         slug: "bcea82394a154b38",
         stock: "in_stock",
         tag: "热销主推",
@@ -50,7 +50,7 @@ window.MARKLAB_CONFIG = {
       },
       {
         title: "ChatGPT Go 一个月",
-        price: 40,
+        price: 48,
         slug: "c75ecda06d560245",
         stock: "in_stock",
         tag: "轻量入门",
@@ -92,15 +92,15 @@ window.MARKLAB_CONFIG = {
       },
       {
         title: "ChatGPT Pro 100 / 200 / 500",
-        price: 678,
-        priceText: "¥678 起",
+        price: 688,
+        priceText: "¥688 起",
         slug: "08de34964366de1b",
         altSlug: "941b4a480740ca6a",
-        altLabel: "Pro 200 ¥1099",
+        altLabel: "Pro 200 ¥1258",
         stock: "in_stock",
         tag: "大额旗舰",
         delivery: "自动发卡",
-        note: "Pro 100 ¥678 · Pro 200 ¥1099 · Pro 500 ¥3399（大额建议先咨询）"
+        note: "Pro 100 ¥688 · Pro 200 ¥1258 · Pro 500 ¥3438（大额建议先咨询）"
       },
       {
         title: "Claude Pro / Max 官方直充",
@@ -119,7 +119,7 @@ window.MARKLAB_CONFIG = {
     tasting: [
       {
         title: "Muse 10亿 Token 成品号",
-        price: 12,
+        price: 15,
         slug: "muse-1b-token-ready",
         stock: "in_stock",
         tag: "低价尝鲜",
@@ -127,8 +127,19 @@ window.MARKLAB_CONFIG = {
         note: "邮箱 + 专属接码链接 · 商品页标明质保 3 天补号 · 不保长期封号"
       },
       {
+        title: "ChatGPT Team 五席位成品号（试用资格）",
+        price: 168,
+        slug: "chatgpt-team-trial-5seats",
+        altSlug: "chatgpt-team-5seats-ready",
+        altLabel: "已绑卡版 ¥148",
+        stock: "low_stock",
+        tag: "不保号 · 余量少",
+        delivery: "自动发货",
+        note: "五席位尝鲜整号（账密 + 2FA） · 仅看商品页首登说明，不保封号"
+      },
+      {
         title: "ChatGPT Plus 18个月 成品号 · 双空间",
-        price: 438,
+        price: 468,
         slug: "chatgpt-plus-18m-dual",
         stock: "low_stock",
         tag: "不保号 · 余量少",
@@ -137,7 +148,7 @@ window.MARKLAB_CONFIG = {
       },
       {
         title: "Gemini Pro 一年 · 学生自助认证教程",
-        price: 45,
+        price: 58,
         slug: "gemini-pro-student-guide",
         stock: "in_stock",
         tag: "教程陪跑 · 不保号",
@@ -155,39 +166,27 @@ window.MARKLAB_CONFIG = {
       },
       {
         title: "ChatGPT Plus 18个月 成品号（单空间 / 常规）",
-        price: 378,
-        priceText: "¥378 / ¥488",
+        price: 398,
+        priceText: "¥398 / ¥518",
         slug: "chatgpt-plus-18m-special",
         altSlug: "chatgpt-plus-18m-ready",
-        altLabel: "常规版 ¥488",
+        altLabel: "常规版 ¥518",
         stock: "out_of_stock",
         tag: "不保号 · 补货中",
         delivery: "自动发货",
         note: "整号交付（账密 + 2FA） · 不保封号，补货后按需选购"
       },
       {
-        title: "ChatGPT Team 五席位 / 48Team 成品号",
-        price: 128,
-        priceText: "¥128 / ¥148 / ¥548",
-        slug: "chatgpt-team-5seats-ready",
-        altSlug: "chatgpt-team-trial-5seats",
-        altLabel: "试用资格号 ¥148",
-        stock: "out_of_stock",
-        tag: "不保号 · 补货中",
-        delivery: "整号交付",
-        note: "多人席位性价比尝鲜 · 仅看商品页首登说明，不保封号"
-      },
-      {
-        title: "Muse 310亿 Token / 菲区 Plus 成品号",
-        price: 18,
-        priceText: "¥18 / ¥88",
+        title: "ChatGPT 48Team / 菲区 Plus / Muse 310B",
+        price: 22,
+        priceText: "¥22 / ¥98 / ¥588",
         slug: "muse-31b-token-ready",
-        altSlug: "chatgpt-plus-ph-account",
-        altLabel: "菲区Plus ¥88",
+        altSlug: "chatgpt-48team-ready",
+        altLabel: "48Team ¥588",
         stock: "out_of_stock",
         tag: "尝鲜 · 补货中",
-        delivery: "自动发货",
-        note: "高性价比体验号 · 具体质保天数见商品页，不保长期封号"
+        delivery: "自动/人工",
+        note: "高性价比体验号 · Muse 310B ¥22 · 菲区 Plus ¥98 · 48Team ¥588，不保长期封号"
       }
     ]
   },
@@ -268,15 +267,15 @@ window.MARKLAB_CONFIG = {
       answer: [
         "**ChatGPT Plus 半价充值**仅限**你的 OpenAI 账号页面本身已经弹出官方半价优惠活动**的账号使用！",
         "• 下单前请先登录 ChatGPT 网页端，点击升级 Plus 确认官方页面显示了半价优惠入口。",
-        "• 若账号无半价资格而误购，商品页规则为**不退不换**；不确定自己有没有资格，直接选常规 **Plus 一个月（¥126）** 更省心。"
+        "• 若账号无半价资格而误购，商品页规则为**不退不换**；不确定自己有没有资格，直接选常规 **Plus 一个月（¥129）** 更省心。"
       ].join("\n")
     },
     {
       id: "pro_large",
       question: "ChatGPT Pro 100 / 200 / 500 大额单怎么买？",
-      keywords: ["pro", "大额", "100", "200", "500", "678", "1099", "3399", "报备"],
+      keywords: ["pro", "大额", "100", "200", "500", "688", "1258", "3438", "报备"],
       answer: [
-        "Pro 100（¥678）/ Pro 200（¥1099）/ Pro 500（¥3399）均为自动发卡大额商品。",
+        "Pro 100（¥688）/ Pro 200（¥1258）/ Pro 500（¥3438）均为自动发卡大额商品。",
         "• 为确保兑换顺畅、避开临时风控波动，**建议下单前先点下方「转人工客服」或发邮件告知一下需求**，我们帮你确认当前通道稳定后再拍。",
         "• 下单前同样请确认目标账号当前未处于其他未到期订阅中。"
       ].join("\n")
@@ -284,21 +283,21 @@ window.MARKLAB_CONFIG = {
     {
       id: "muse",
       question: "Muse 10亿 / 310亿 Token 成品号怎么登录和收验证码？",
-      keywords: ["muse", "token", "接码", "验证码", "310", "10亿", "12"],
+      keywords: ["muse", "token", "接码", "验证码", "310", "10亿", "15"],
       answer: [
-        "• **Muse 10亿 Token（¥12）**：付款自动发放账号邮箱 + 专属接码链接，直接打开链接即可查看登录验证码；按商品页标明**质保 3 天补号**。",
-        "• **Muse 310亿 Token（¥18，补货中）**：下单后需把邀请码发给客服人工处理到位，同样按详情页标注质保 3 天。"
+        "• **Muse 10亿 Token（¥15）**：付款自动发放账号邮箱 + 专属接码链接，直接打开链接即可查看登录验证码；按商品页标明**质保 3 天补号**。",
+        "• **Muse 310亿 Token（¥22，补货中）**：下单后需把邀请码发给客服人工处理到位，同样按详情页标注质保 3 天。"
       ].join("\n")
     },
     {
       id: "tasting_18m",
       question: "18个月成品号、Team、Gemini 学生教程靠谱吗？有什么限制？",
-      keywords: ["18个月", "双空间", "team", "48team", "gemini", "学生", "教程", "438", "45"],
+      keywords: ["18个月", "双空间", "team", "48team", "gemini", "学生", "教程", "468", "58", "168"],
       answer: [
         "这几款都属于**「尝鲜/高性价比专区（不保号）」**：",
-        "• **Plus 18个月双空间（¥438）**：自动发账密 + 2FA，手机/电脑/App 都能用，但**网页端 Codex 不可用**，且**无质保/不保号**。",
-        "• **Gemini Pro 学生认证教程（¥45）**：含 1v1 陪跑操作指引，需**本人学生身份 + 美区 Google 账号 + 自备虚拟卡**，属于教程陪跑服务，不保后续平台风控。",
-        "• **Team 五席位 / 48Team**：主打多席位尝鲜，不保封号。具体限制请务必先看商品页正文再决定。"
+        "• **Plus 18个月双空间（¥468）**：自动发账密 + 2FA，手机/电脑/App 都能用，但**网页端 Codex 不可用**，且**无质保/不保号**。",
+        "• **Gemini Pro 学生认证教程（¥58）**：含 1v1 陪跑操作指引，需**本人学生身份 + 美区 Google 账号 + 自备虚拟卡**，属于教程陪跑服务，不保后续平台风控。",
+        "• **Team 五席位（¥168）/ 48Team**：主打多席位尝鲜，不保封号。具体限制请务必先看商品页正文再决定。"
       ].join("\n")
     },
     {
