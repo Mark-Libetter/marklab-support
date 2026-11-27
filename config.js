@@ -41,7 +41,7 @@ window.MARKLAB_CONFIG = {
     main: [
       {
         title: "ChatGPT Plus 一个月",
-        price: 129,
+        price: 138,
         slug: "bcea82394a154b38",
         stock: "in_stock",
         tag: "热销主推",
@@ -50,7 +50,7 @@ window.MARKLAB_CONFIG = {
       },
       {
         title: "ChatGPT Go 一个月",
-        price: 48,
+        price: 49,
         slug: "c75ecda06d560245",
         stock: "in_stock",
         tag: "轻量入门",
@@ -58,21 +58,21 @@ window.MARKLAB_CONFIG = {
         note: "低门槛官方直充 · 轻量问答与日常使用"
       },
       {
-        title: "ChatGPT Plus 半价充值 · 一个月",
-        price: 78,
+        title: "ChatGPT Plus 特惠资格直充 · 一个月",
+        price: 88,
         slug: "11749be1894f63b4",
         stock: "in_stock",
-        tag: "需半价资格",
+        tag: "需官方半价资格",
         delivery: "自动发卡",
-        note: "仅限官方页面已弹出半价优惠的账号 · 误购不退不换"
+        note: "仅限账号页面已弹出官方半价优惠资格者专享（立省 ¥50）· 误购不退不换"
       },
       {
         title: "ChatGPT Codex 额度 · 250 / 500 点",
-        price: 85,
-        priceText: "¥85 / ¥164",
+        price: 89,
+        priceText: "¥89 / ¥178",
         slug: "8cca82e8fedae10c-250",
         altSlug: "8cca82e8fedae10c-500",
-        altLabel: "500点 ¥164",
+        altLabel: "500点 ¥178",
         stock: "in_stock",
         tag: "开发者高频",
         delivery: "自动发卡",
@@ -80,15 +80,15 @@ window.MARKLAB_CONFIG = {
       },
       {
         title: "ChatGPT Codex 额度 · 1000 / 2000 / 2500 点",
-        price: 318,
-        priceText: "¥318 起",
+        price: 338,
+        priceText: "¥338 起",
         slug: "8cca82e8fedae10c-1000",
         altSlug: "8cca82e8fedae10c-2500",
-        altLabel: "2500点 ¥750",
+        altLabel: "2500点 ¥788",
         stock: "in_stock",
         tag: "大额开发",
         delivery: "自动发卡",
-        note: "1000点 ¥318 · 2000点 ¥618 · 2500点 ¥750"
+        note: "1000点 ¥338 · 2000点 ¥648 · 2500点 ¥788"
       },
       {
         title: "ChatGPT Pro 100 / 200 / 500",
@@ -96,11 +96,11 @@ window.MARKLAB_CONFIG = {
         priceText: "¥688 起",
         slug: "08de34964366de1b",
         altSlug: "941b4a480740ca6a",
-        altLabel: "Pro 200 ¥1258",
+        altLabel: "Pro 200 ¥1298",
         stock: "in_stock",
         tag: "大额旗舰",
         delivery: "自动发卡",
-        note: "Pro 100 ¥688 · Pro 200 ¥1258 · Pro 500 ¥3438（大额建议先咨询）"
+        note: "Pro 100 ¥688 · Pro 200 ¥1298 · Pro 500 ¥3488（大额建议先咨询）"
       },
       {
         title: "Claude Pro / Max 官方直充",
@@ -128,10 +128,10 @@ window.MARKLAB_CONFIG = {
       },
       {
         title: "ChatGPT Team 五席位成品号（试用资格）",
-        price: 168,
+        price: 188,
         slug: "chatgpt-team-trial-5seats",
         altSlug: "chatgpt-team-5seats-ready",
-        altLabel: "已绑卡版 ¥148",
+        altLabel: "已绑卡版 ¥158",
         stock: "low_stock",
         tag: "不保号 · 余量少",
         delivery: "自动发货",
@@ -139,7 +139,7 @@ window.MARKLAB_CONFIG = {
       },
       {
         title: "ChatGPT Plus 18个月 成品号 · 双空间",
-        price: 468,
+        price: 498,
         slug: "chatgpt-plus-18m-dual",
         stock: "low_stock",
         tag: "不保号 · 余量少",
@@ -148,7 +148,7 @@ window.MARKLAB_CONFIG = {
       },
       {
         title: "Gemini Pro 一年 · 学生自助认证教程",
-        price: 58,
+        price: 59,
         slug: "gemini-pro-student-guide",
         stock: "in_stock",
         tag: "教程陪跑 · 不保号",
@@ -166,11 +166,11 @@ window.MARKLAB_CONFIG = {
       },
       {
         title: "ChatGPT Plus 18个月 成品号（单空间 / 常规）",
-        price: 398,
-        priceText: "¥398 / ¥518",
+        price: 428,
+        priceText: "¥428 / ¥558",
         slug: "chatgpt-plus-18m-special",
         altSlug: "chatgpt-plus-18m-ready",
-        altLabel: "常规版 ¥518",
+        altLabel: "常规版 ¥558",
         stock: "out_of_stock",
         tag: "不保号 · 补货中",
         delivery: "自动发货",
@@ -179,14 +179,14 @@ window.MARKLAB_CONFIG = {
       {
         title: "ChatGPT 48Team / 菲区 Plus / Muse 310B",
         price: 22,
-        priceText: "¥22 / ¥98 / ¥588",
+        priceText: "¥22 / ¥99 / ¥628",
         slug: "muse-31b-token-ready",
         altSlug: "chatgpt-48team-ready",
-        altLabel: "48Team ¥588",
+        altLabel: "48Team ¥628",
         stock: "out_of_stock",
         tag: "尝鲜 · 补货中",
         delivery: "自动/人工",
-        note: "高性价比体验号 · Muse 310B ¥22 · 菲区 Plus ¥98 · 48Team ¥588，不保长期封号"
+        note: "高性价比体验号 · Muse 310B ¥22 · 菲区 Plus ¥99 · 48Team ¥628，不保长期封号"
       }
     ]
   },
@@ -262,20 +262,20 @@ window.MARKLAB_CONFIG = {
     },
     {
       id: "half_price",
-      question: "ChatGPT Plus 半价充值（¥78）什么账号能买？",
-      keywords: ["半价", "78", "资格", "优惠", "买错了", "退换"],
+      question: "ChatGPT Plus 特惠资格直充（¥88）什么账号能买？",
+      keywords: ["半价", "特惠", "88", "资格", "优惠", "买错了", "退换"],
       answer: [
-        "**ChatGPT Plus 半价充值**仅限**你的 OpenAI 账号页面本身已经弹出官方半价优惠活动**的账号使用！",
-        "• 下单前请先登录 ChatGPT 网页端，点击升级 Plus 确认官方页面显示了半价优惠入口。",
-        "• 若账号无半价资格而误购，商品页规则为**不退不换**；不确定自己有没有资格，直接选常规 **Plus 一个月（¥129）** 更省心。"
+        "**ChatGPT Plus 特惠资格直充（店铺原名“半价充值”）**仅限**你的 OpenAI 账号页面本身已经弹出官方半价优惠活动**的账号使用！",
+        "• 下单前请先登录 ChatGPT 网页端，点击升级 Plus 确认官方页面显示了半价优惠入口（相比常规 Plus ¥138 可立省 ¥50）。",
+        "• 若账号无官方优惠资格而误购，商品页规则为**不退不换**；不确定自己有没有资格，直接选常规 **Plus 一个月（¥138）** 更省心。"
       ].join("\n")
     },
     {
       id: "pro_large",
       question: "ChatGPT Pro 100 / 200 / 500 大额单怎么买？",
-      keywords: ["pro", "大额", "100", "200", "500", "688", "1258", "3438", "报备"],
+      keywords: ["pro", "大额", "100", "200", "500", "688", "1298", "3488", "报备"],
       answer: [
-        "Pro 100（¥688）/ Pro 200（¥1258）/ Pro 500（¥3438）均为自动发卡大额商品。",
+        "Pro 100（¥688）/ Pro 200（¥1298）/ Pro 500（¥3488）均为自动发卡大额商品。",
         "• 为确保兑换顺畅、避开临时风控波动，**建议下单前先点下方「转人工客服」或发邮件告知一下需求**，我们帮你确认当前通道稳定后再拍。",
         "• 下单前同样请确认目标账号当前未处于其他未到期订阅中。"
       ].join("\n")
@@ -292,12 +292,12 @@ window.MARKLAB_CONFIG = {
     {
       id: "tasting_18m",
       question: "18个月成品号、Team、Gemini 学生教程靠谱吗？有什么限制？",
-      keywords: ["18个月", "双空间", "team", "48team", "gemini", "学生", "教程", "468", "58", "168"],
+      keywords: ["18个月", "双空间", "team", "48team", "gemini", "学生", "教程", "498", "59", "188"],
       answer: [
         "这几款都属于**「尝鲜/高性价比专区（不保号）」**：",
-        "• **Plus 18个月双空间（¥468）**：自动发账密 + 2FA，手机/电脑/App 都能用，但**网页端 Codex 不可用**，且**无质保/不保号**。",
-        "• **Gemini Pro 学生认证教程（¥58）**：含 1v1 陪跑操作指引，需**本人学生身份 + 美区 Google 账号 + 自备虚拟卡**，属于教程陪跑服务，不保后续平台风控。",
-        "• **Team 五席位（¥168）/ 48Team**：主打多席位尝鲜，不保封号。具体限制请务必先看商品页正文再决定。"
+        "• **Plus 18个月双空间（¥498）**：自动发账密 + 2FA，手机/电脑/App 都能用，但**网页端 Codex 不可用**，且**无质保/不保号**。",
+        "• **Gemini Pro 学生认证教程（¥59）**：含 1v1 陪跑操作指引，需**本人学生身份 + 美区 Google 账号 + 自备虚拟卡**，属于教程陪跑服务，不保后续平台风控。",
+        "• **Team 五席位（¥188）/ 48Team**：主打多席位尝鲜，不保封号。具体限制请务必先看商品页正文再决定。"
       ].join("\n")
     },
     {
