@@ -104,25 +104,26 @@ window.MARKLAB_CONFIG = {
       },
       {
         title: "Claude Pro / Max 官方直充",
-        price: 219,
-        priceText: "¥219 / ¥900+",
+        price: 248,
+        priceText: "¥248 / ¥988+",
         slug: "claude-official-topup",
         altSlug: "claude-max-topup",
-        altLabel: "Max 月卡",
+        altLabel: "Max ¥988/¥1888",
         stock: "out_of_stock",
         tag: "补货可蹲",
         delivery: "人工直充",
-        note: "官方直充月卡 · 当前暂缺货，补货后可在商品页直接下单"
+        note: "Pro ¥248 · Max 5x ¥988 · Max 20x ¥1888（当前暂缺货，补货后可直接下单）"
       }
     ],
 
     tasting: [
       {
         title: "Muse 10亿 Token 成品号",
-        price: 15,
+        price: 19.9,
+        priceText: "¥19.9",
         slug: "muse-1b-token-ready",
         stock: "in_stock",
-        tag: "低价尝鲜",
+        tag: "活动体验价",
         delivery: "自动发货",
         note: "邮箱 + 专属接码链接 · 商品页标明质保 3 天补号 · 不保长期封号"
       },
@@ -157,10 +158,11 @@ window.MARKLAB_CONFIG = {
       },
       {
         title: "Claude 环境部署服务",
-        price: 2,
+        price: 19.9,
+        priceText: "¥19.9",
         slug: "claude-env-deploy",
         stock: "in_stock",
-        tag: "远程调试",
+        tag: "远程调试 · 活动价",
         delivery: "人工预约",
         note: "协助调通 Claude 使用环境 · 下单后凭订单号联系客服预约"
       },
@@ -178,15 +180,15 @@ window.MARKLAB_CONFIG = {
       },
       {
         title: "ChatGPT 48Team / 菲区 Plus / Muse 310B",
-        price: 22,
-        priceText: "¥22 / ¥99 / ¥628",
+        price: 29.9,
+        priceText: "¥29.9 / ¥99 / ¥628",
         slug: "muse-31b-token-ready",
         altSlug: "chatgpt-48team-ready",
         altLabel: "48Team ¥628",
         stock: "out_of_stock",
         tag: "尝鲜 · 补货中",
         delivery: "自动/人工",
-        note: "高性价比体验号 · Muse 310B ¥22 · 菲区 Plus ¥99 · 48Team ¥628，不保长期封号"
+        note: "高性价比体验号 · Muse 310B ¥29.9 · 菲区 Plus ¥99 · 48Team ¥628，不保长期封号"
       }
     ]
   },
@@ -283,10 +285,10 @@ window.MARKLAB_CONFIG = {
     {
       id: "muse",
       question: "Muse 10亿 / 310亿 Token 成品号怎么登录和收验证码？",
-      keywords: ["muse", "token", "接码", "验证码", "310", "10亿", "15"],
+      keywords: ["muse", "token", "接码", "验证码", "310", "10亿", "19.9", "29.9"],
       answer: [
-        "• **Muse 10亿 Token（¥15）**：付款自动发放账号邮箱 + 专属接码链接，直接打开链接即可查看登录验证码；按商品页标明**质保 3 天补号**。",
-        "• **Muse 310亿 Token（¥22，补货中）**：下单后需把邀请码发给客服人工处理到位，同样按详情页标注质保 3 天。"
+        "• **Muse 10亿 Token（¥19.9）**：付款自动发放账号邮箱 + 专属接码链接，直接打开链接即可查看登录验证码；按商品页标明**质保 3 天补号**。",
+        "• **Muse 310亿 Token（¥29.9，补货中）**：下单后需把邀请码发给客服人工处理到位，同样按详情页标注质保 3 天。"
       ].join("\n")
     },
     {
@@ -322,11 +324,11 @@ window.MARKLAB_CONFIG = {
     },
     {
       id: "claude_deploy",
-      question: "Claude 环境部署服务（¥2）和 Claude 直充是什么？",
-      keywords: ["claude", "部署", "环境", "远程", "max", "2元"],
+      question: "Claude 环境部署服务（¥19.9）和 Claude 直充是什么？",
+      keywords: ["claude", "部署", "环境", "远程", "max", "19.9", "248", "988", "1888"],
       answer: [
-        "• **Claude 环境部署服务（¥2）**：人工远程协助调通 Claude 使用环境，下单后凭订单号联系客服预约时间即可。",
-        "• **Claude Pro / Max 官方直充**：目前上游暂缺货，补货后会在店铺直接开放下单，可先收藏店铺或发邮件订阅补货通知。"
+        "• **Claude 环境部署服务（¥19.9）**：人工远程协助调通 Claude 使用环境，下单后凭订单号联系客服预约时间即可。",
+        "• **Claude Pro（¥248）/ Max（5x ¥988 / 20x ¥1888）官方直充**：目前上游暂缺货，补货后会在店铺直接开放下单，可先收藏店铺或发邮件订阅补货通知。"
       ].join("\n")
     }
   ]
