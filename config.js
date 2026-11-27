@@ -92,15 +92,15 @@ window.MARKLAB_CONFIG = {
       },
       {
         title: "ChatGPT Pro 100 / 200 / 500",
-        price: 688,
-        priceText: "¥688 起",
+        price: 698,
+        priceText: "¥698 起",
         slug: "08de34964366de1b",
         altSlug: "941b4a480740ca6a",
         altLabel: "Pro 200 ¥1298",
         stock: "in_stock",
         tag: "大额旗舰",
         delivery: "自动发卡",
-        note: "Pro 100 ¥688 · Pro 200 ¥1298 · Pro 500 ¥3488（大额建议先咨询）"
+        note: "Pro 100 ¥698 · Pro 200 ¥1298 · Pro 500 ¥3558（大额建议先咨询）"
       },
       {
         title: "Claude Pro / Max 官方直充",
@@ -273,9 +273,9 @@ window.MARKLAB_CONFIG = {
     {
       id: "pro_large",
       question: "ChatGPT Pro 100 / 200 / 500 大额单怎么买？",
-      keywords: ["pro", "大额", "100", "200", "500", "688", "1298", "3488", "报备"],
+      keywords: ["pro", "大额", "100", "200", "500", "698", "1298", "3558", "报备"],
       answer: [
-        "Pro 100（¥688）/ Pro 200（¥1298）/ Pro 500（¥3488）均为自动发卡大额商品。",
+        "Pro 100（¥698）/ Pro 200（¥1298）/ Pro 500（¥3558）均为自动发卡大额商品。",
         "• 为确保兑换顺畅、避开临时风控波动，**建议下单前先点下方「转人工客服」或发邮件告知一下需求**，我们帮你确认当前通道稳定后再拍。",
         "• 下单前同样请确认目标账号当前未处于其他未到期订阅中。"
       ].join("\n")
