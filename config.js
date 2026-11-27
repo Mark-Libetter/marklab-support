@@ -17,9 +17,9 @@ window.MARKLAB_CONFIG = {
    * 完成 tawk.to 注册后，把 embed.tawk.to/<propertyId>/<widgetId> 的两段 ID 填进来并将 enabled 改为 true 即可。
    */
   tawk: {
-    enabled: false,
-    propertyId: "",
-    widgetId: ""
+    enabled: true,
+    propertyId: "6b092bd84594703cfcd604c7",
+    widgetId: "1k8dt6i8r"
   },
 
   /**

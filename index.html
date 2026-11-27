@@ -924,21 +924,49 @@
 
       // Tawk.to Live Chat Dynamic Loader (auto-activates when propertyId & widgetId are configured)
       let tawkReady = false;
-      if (cfg.tawk && cfg.tawk.enabled && cfg.tawk.propertyId && cfg.tawk.widgetId) {
+      let tawkFailed = false;
+      let pendingMaximize = false;
+      const tawkEnabled = !!(cfg.tawk && cfg.tawk.enabled && cfg.tawk.propertyId && cfg.tawk.widgetId);
+      if (tawkEnabled) {
+        document.getElementById("humanHintText").textContent = "已接入实时在线客服，点击右侧直接弹窗对话，或复制邮箱留言。";
         window.Tawk_API = window.Tawk_API || {};
         window.Tawk_LoadStart = new Date();
-        window.Tawk_API.onLoad = function () { tawkReady = true; };
+        window.Tawk_API.onLoad = function () {
+          tawkReady = true;
+          if (pendingMaximize) {
+            pendingMaximize = false;
+            window.Tawk_API.maximize();
+          }
+        };
         const s = document.createElement("script");
         s.async = true;
         s.src = "https://embed.tawk.to/" + cfg.tawk.propertyId + "/" + cfg.tawk.widgetId;
         s.charset = "UTF-8";
         s.setAttribute("crossorigin", "*");
+        s.onerror = function () {
+          tawkFailed = true;
+          if (pendingMaximize) {
+            pendingMaximize = false;
+            humanModal.classList.add("show");
+          }
+        };
         document.head.appendChild(s);
       }
 
       function openHumanSupport() {
         if (tawkReady && window.Tawk_API && typeof window.Tawk_API.maximize === "function") {
           window.Tawk_API.maximize();
+          return;
+        }
+        if (tawkEnabled && !tawkFailed) {
+          pendingMaximize = true;
+          showToast("正在唤起实时客服窗口，请稍候…");
+          setTimeout(() => {
+            if (pendingMaximize && !tawkReady) {
+              pendingMaximize = false;
+              humanModal.classList.add("show");
+            }
+          }, 4500);
           return;
         }
         humanModal.classList.add("show");
