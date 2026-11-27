@@ -398,18 +398,21 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 8px;
+      gap: 10px;
     }
     .item-title {
       font-weight: 700;
-      font-size: 14.5px;
-      line-height: 1.35;
+      font-size: 14px;
+      line-height: 1.4;
+      flex: 1;
+      min-width: 0;
     }
     .item-price {
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15.5px;
       color: var(--gold-text);
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .badges {
       display: flex;
@@ -556,8 +559,8 @@
         <span class="brand-sub">MILO SHOP 授权代理</span>
       </a>
       <div class="top-actions">
-        <a class="btn" href="https://marklab.malong.site/order" target="_blank" rel="noopener">查询订单</a>
-        <a class="btn btn-gold" href="https://marklab.malong.site/" target="_blank" rel="noopener">返回店铺</a>
+        <a class="btn" href="https://marklab.malong.site/guest/orders">查询订单</a>
+        <a class="btn btn-gold" href="https://marklab.malong.site/">返回店铺</a>
         <button class="btn icon-btn" id="themeToggle" title="切换深浅色" aria-label="切换深浅色">◐</button>
       </div>
     </div>

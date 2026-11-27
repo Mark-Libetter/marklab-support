@@ -7,7 +7,7 @@ window.MARKLAB_CONFIG = {
     brand: "MarkLab AI",
     badge: "MILO SHOP 授权代理",
     homeUrl: "https://marklab.malong.site/",
-    orderLookupUrl: "https://marklab.malong.site/order",
+    orderLookupUrl: "https://marklab.malong.site/guest/orders",
     supportEmail: "1929512706@qq.com",
     replyHint: "工作时间快速响应，请附订单号与截图"
   },
@@ -213,7 +213,7 @@ window.MARKLAB_CONFIG = {
       keywords: ["卡密", "在哪看", "发货", "自动发货", "没收到", "怎么拿", "付款后", "到账", "提取"],
       answer: [
         "1. 标有「自动发卡 / 自动发货」的商品，付款成功后页面会**立刻弹出卡密或账密**，同时也会同步到订单详情页。",
-        "2. 如果不小心关掉了页面，可随时打开 [查询我的订单](https://marklab.malong.site/order)，输入下单邮箱和查询密码找回。",
+        "2. 如果不小心关掉了页面，可随时打开 [游客查单入口](https://marklab.malong.site/guest/orders)，输入下单邮箱和查询密码找回。",
         "3. 标有「人工交付 / 陪跑 / 预约」的商品，下单后请把**订单号**发给客服安排处理。"
       ].join("\n")
     },
@@ -223,7 +223,7 @@ window.MARKLAB_CONFIG = {
       keywords: ["游客", "没注册", "查单", "查询订单", "订单号", "查询密码", "找不到订单", "邮箱"],
       answer: [
         "游客下单完全可以随时查单：",
-        "1. 打开店铺顶部的「查询我的订单」入口：[https://marklab.malong.site/order](https://marklab.malong.site/order)",
+        "1. 打开店铺的「游客查单」入口：[https://marklab.malong.site/guest/orders](https://marklab.malong.site/guest/orders)",
         "2. 填写你下单时留的**邮箱** + **查询密码**即可重新查看订单状态和卡密。",
         "3. 如果忘记查询密码，直接把**支付账单里的商户单号 + 下单邮箱**发给人工客服帮你核查。"
       ].join("\n")
