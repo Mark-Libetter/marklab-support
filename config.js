@@ -128,15 +128,13 @@ window.MARKLAB_CONFIG = {
         note: "邮箱 + 专属接码链接 · 商品页标明质保 3 天补号 · 不保长期封号"
       },
       {
-        title: "ChatGPT Team 五席位成品号（试用资格）",
-        price: 188,
-        slug: "chatgpt-team-trial-5seats",
-        altSlug: "chatgpt-team-5seats-ready",
-        altLabel: "已绑卡版 ¥158",
+        title: "ChatGPT Plus 18个月 成品号（质保 1 个月）",
+        price: 558,
+        slug: "chatgpt-plus-18m-ready",
         stock: "low_stock",
-        tag: "不保号 · 余量少",
+        tag: "保 1 个月 · 余量少",
         delivery: "自动发货",
-        note: "五席位尝鲜整号（账密 + 2FA） · 仅看商品页首登说明，不保封号"
+        note: "账密 + 2FA 自助登录 · 商品页标明质保 1 个月（非保 18 个月），网页端 Codex 不可用"
       },
       {
         title: "ChatGPT Plus 18个月 成品号 · 双空间",
@@ -145,16 +143,16 @@ window.MARKLAB_CONFIG = {
         stock: "low_stock",
         tag: "不保号 · 余量少",
         delivery: "自动发货",
-        note: "账密 + 2FA 自助登录 · 网页端 Codex 不可用 · 本品不保号，按需自选"
+        note: "账密 + 2FA 自助登录 · 网页端 Codex 不可用 · 本品无质保/不保号，按需自选"
       },
       {
-        title: "Gemini Pro 一年 · 学生自助认证教程",
-        price: 59,
-        slug: "gemini-pro-student-guide",
-        stock: "in_stock",
-        tag: "教程陪跑 · 不保号",
-        delivery: "人工陪跑",
-        note: "含一对一操作指引 · 需本人学生身份、美区谷歌号及自备虚拟卡 · 不保号"
+        title: "ChatGPT Team 五席位成品号（仅保首登）",
+        price: 188,
+        slug: "chatgpt-team-trial-5seats",
+        stock: "low_stock",
+        tag: "仅保首登 · 余量少",
+        delivery: "自动发货",
+        note: "已开通 Team 五席位整号（账密 + 2FA） · 仅质保首次登录，不保后续封号"
       },
       {
         title: "Claude 环境部署服务",
@@ -167,16 +165,13 @@ window.MARKLAB_CONFIG = {
         note: "协助调通 Claude 使用环境 · 下单后凭订单号联系客服预约"
       },
       {
-        title: "ChatGPT Plus 18个月 成品号（单空间 / 常规）",
+        title: "ChatGPT Plus 18个月 成品号（特价无质保）",
         price: 428,
-        priceText: "¥428 / ¥558",
         slug: "chatgpt-plus-18m-special",
-        altSlug: "chatgpt-plus-18m-ready",
-        altLabel: "常规版 ¥558",
         stock: "out_of_stock",
         tag: "不保号 · 补货中",
         delivery: "自动发货",
-        note: "整号交付（账密 + 2FA） · 不保封号，补货后按需选购"
+        note: "单空间整号交付（账密 + 2FA） · 无质保不保号，补货后按需选购"
       },
       {
         title: "ChatGPT 48Team / 菲区 Plus / Muse 310B",
@@ -293,13 +288,13 @@ window.MARKLAB_CONFIG = {
     },
     {
       id: "tasting_18m",
-      question: "18个月成品号、Team、Gemini 学生教程靠谱吗？有什么限制？",
-      keywords: ["18个月", "双空间", "team", "48team", "gemini", "学生", "教程", "498", "59", "188"],
+      question: "18个月成品号、Team 五席位和谷歌成品号怎么选？有什么限制？",
+      keywords: ["18个月", "双空间", "team", "48team", "gemini", "谷歌", "498", "558", "188"],
       answer: [
-        "这几款都属于**「尝鲜/高性价比专区（不保号）」**：",
-        "• **Plus 18个月双空间（¥498）**：自动发账密 + 2FA，手机/电脑/App 都能用，但**网页端 Codex 不可用**，且**无质保/不保号**。",
-        "• **Gemini Pro 学生认证教程（¥59）**：含 1v1 陪跑操作指引，需**本人学生身份 + 美区 Google 账号 + 自备虚拟卡**，属于教程陪跑服务，不保后续平台风控。",
-        "• **Team 五席位（¥188）/ 48Team**：主打多席位尝鲜，不保封号。具体限制请务必先看商品页正文再决定。"
+        "这几款都属于**「尝鲜/高性价比专区」**，区分清楚质保口径再选：",
+        "• **Plus 18个月（质保 1 个月，¥558）vs 双空间（无质保，¥498）**：都是账密 + 2FA 自助登录，手机/电脑/App 都能用，但**网页端 Codex 不可用**；前者商品页标明质保 1 个月（不是保 18 个月），后者完全无质保。",
+        "• **Team 五席位成品号（¥188）**：整号交付，**仅质保首次登录**，不保后续封号。",
+        "• **谷歌 / Gemini 相关**：上游目前暂时下架未在售，如有恢复上架会在店铺同步展示。"
       ].join("\n")
     },
     {
